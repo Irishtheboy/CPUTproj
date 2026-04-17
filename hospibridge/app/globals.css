@@ -1,0 +1,160 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;0,14..32,800;0,14..32,900;1,14..32,400&display=swap');
+@import "tailwindcss";
+
+/* ─── Design tokens ──────────────────────────────────────────────────────── */
+:root {
+  /* Brand */
+  --brand-50:  #fdf8f0;
+  --brand-100: #faefd8;
+  --brand-200: #f5d99f;
+  --brand-300: #efc063;
+  --brand-400: #e8a832;
+  --brand-500: #d4891a;
+  --brand-600: #b86e10;
+  --brand-700: #8f520d;
+  --brand-800: #6b3c0b;
+  --brand-900: #4a2908;
+
+  /* Slate (primary neutral) */
+  --slate-50:  #f8f9fb;
+  --slate-100: #f0f2f5;
+  --slate-200: #e2e6ed;
+  --slate-300: #c8d0db;
+  --slate-400: #8e9aaa;
+  --slate-500: #5f6b7c;
+  --slate-600: #3d4a5c;
+  --slate-700: #2a3444;
+  --slate-800: #1a2232;
+  --slate-900: #0d1420;
+
+  /* Semantic */
+  --bg:        #f8f9fb;
+  --surface:   #ffffff;
+  --border:    #e2e6ed;
+  --text:      #0d1420;
+  --muted:     #5f6b7c;
+}
+
+/* ─── Base ───────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  letter-spacing: -0.011em;
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #c8d0db; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: #8e9aaa; }
+
+/* ─── Typography helpers ─────────────────────────────────────────────────── */
+.display {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.label-xs {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ─── Line clamp ─────────────────────────────────────────────────────────── */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ─── Card interactions ──────────────────────────────────────────────────── */
+.card-lift {
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.card-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 48px -12px rgba(13, 20, 32, 0.12);
+}
+
+/* ─── Focus ──────────────────────────────────────────────────────────────── */
+input:focus-visible,
+textarea:focus-visible,
+button:focus-visible {
+  outline: 2px solid #d4891a;
+  outline-offset: 2px;
+}
+input:focus, textarea:focus { outline: none; }
+
+/* ─── Skeleton ───────────────────────────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, #f0f2f5 25%, #e8eaed 50%, #f0f2f5 75%);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+/* ─── Gradient text ──────────────────────────────────────────────────────── */
+.text-brand-gradient {
+  background: linear-gradient(135deg, #d4891a 0%, #e8a832 60%, #efc063 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-slate-gradient {
+  background: linear-gradient(135deg, #0d1420 0%, #2a3444 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Dot grid pattern ───────────────────────────────────────────────────── */
+.dot-grid {
+  background-image: radial-gradient(circle, #c8d0db 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* ─── Noise overlay ──────────────────────────────────────────────────────── */
+.noise-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+/* ─── Score ring animation ───────────────────────────────────────────────── */
+@keyframes score-in {
+  from { stroke-dashoffset: 283; }
+  to   { stroke-dashoffset: var(--dash-offset); }
+}
+.score-ring-path {
+  animation: score-in 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation-delay: 0.2s;
+  stroke-dasharray: 283;
+  stroke-dashoffset: 283;
+}
