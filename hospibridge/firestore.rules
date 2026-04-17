@@ -1,0 +1,40 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── Users ──────────────────────────────────────────────────────────────
+    // Anyone authenticated can read any user profile (employers need to browse students)
+    // Only the owner can write their own profile
+    match /users/{userId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null && request.auth.uid == userId;
+      allow update: if request.auth != null && request.auth.uid == userId;
+      allow delete: if false;
+    }
+
+    // ── Tasks ───────────────────────────────────────────────────────────────
+    // Anyone authenticated can read tasks
+    // Only authenticated users can create tasks (employers posting challenges)
+    // No one can delete tasks
+    match /tasks/{taskId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    // ── Submissions ─────────────────────────────────────────────────────────
+    // Students can read/write their own submissions
+    // Employers can read all submissions (to evaluate candidates)
+    // No one can delete submissions — they are permanent trail proof
+    match /submissions/{submissionId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null
+                    && request.resource.data.userId == request.auth.uid;
+      allow update: if request.auth != null
+                    && resource.data.userId == request.auth.uid;
+      allow delete: if false;
+    }
+
+  }
+}

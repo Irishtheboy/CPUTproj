@@ -21,21 +21,17 @@ export default function Navbar() {
     userProfile?.role === "student" ? "/dashboard/student" : "/dashboard/employer";
 
   return (
-    <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur-xl border-b border-[#e2e6ed]">
+    <nav className="sticky top-0 z-50 bg-[#fdfbf7]/95 backdrop-blur-xl border-b border-[#e8e2d0]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-[58px]">
 
           {/* ── Logo ── */}
           <Link href="/" className="flex items-center gap-2.5 group">
-            {/* Custom logomark */}
-            <div className="w-8 h-8 rounded-[10px] bg-[#0d1420] flex items-center justify-center flex-shrink-0 group-hover:bg-[#1a2232] transition-colors">
-              <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
-                <path d="M3 9C3 5.686 5.686 3 9 3s6 2.686 6 6-2.686 6-6 6S3 12.314 3 9z" stroke="#d4891a" strokeWidth="1.5"/>
-                <path d="M6 9h6M9 6v6" stroke="#d4891a" strokeWidth="1.5" strokeLinecap="round"/>
-              </svg>
+            <div className="w-8 h-8 rounded-[10px] bg-[#0F172A] flex items-center justify-center flex-shrink-0 group-hover:bg-[#1a2d6e] transition-colors border border-[#D4AF37]/20">
+              <span className="text-[#D4AF37] font-black text-[11px]">HB</span>
             </div>
-            <span className="font-bold text-[#0d1420] text-[15px] tracking-tight">
-              Hospi<span className="text-[#d4891a]">Bridge</span>
+            <span className="font-bold text-[#0F172A] text-[15px] tracking-tight serif">
+              Hospi<span className="text-[#D4AF37]">Bridge</span>
             </span>
           </Link>
 
@@ -48,18 +44,11 @@ export default function Navbar() {
                   className={clsx(
                     "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[13px] font-medium transition-all",
                     pathname === dashboardHref
-                      ? "bg-[#fdf8f0] text-[#b86e10]"
-                      : "text-[#3d4a5c] hover:text-[#0d1420] hover:bg-[#f8f9fb]"
+                      ? "bg-[#fdfaf0] text-[#7a5f0c] border border-[#D4AF37]/20"
+                      : "text-[#0F172A] hover:text-[#0F172A] hover:bg-[#FAF7F0]"
                   )}
                 >
-                  {/* Dashboard icon */}
-                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" className="flex-shrink-0">
-                    <rect x="1" y="1" width="5" height="5" rx="1.5" stroke="currentColor" strokeWidth="1.3"/>
-                    <rect x="8" y="1" width="5" height="5" rx="1.5" stroke="currentColor" strokeWidth="1.3"/>
-                    <rect x="1" y="8" width="5" height="5" rx="1.5" stroke="currentColor" strokeWidth="1.3"/>
-                    <rect x="8" y="8" width="5" height="5" rx="1.5" stroke="currentColor" strokeWidth="1.3"/>
-                  </svg>
-                  Dashboard
+                  🏠 Dashboard
                 </Link>
 
                 {userProfile.role === "student" && (
@@ -68,16 +57,11 @@ export default function Navbar() {
                     className={clsx(
                       "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[13px] font-medium transition-all",
                       pathname === "/profile"
-                        ? "bg-[#fdf8f0] text-[#b86e10]"
-                        : "text-[#3d4a5c] hover:text-[#0d1420] hover:bg-[#f8f9fb]"
+                        ? "bg-[#fdfaf0] text-[#7a5f0c] border border-[#D4AF37]/20"
+                        : "text-[#0F172A] hover:text-[#0F172A] hover:bg-[#FAF7F0]"
                     )}
                   >
-                    {/* Profile icon */}
-                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" className="flex-shrink-0">
-                      <circle cx="7" cy="4.5" r="2.5" stroke="currentColor" strokeWidth="1.3"/>
-                      <path d="M1.5 12.5c0-2.485 2.462-4.5 5.5-4.5s5.5 2.015 5.5 4.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"/>
-                    </svg>
-                    My Profile
+                    📋 My Portfolio
                   </Link>
                 )}
 
@@ -85,27 +69,27 @@ export default function Navbar() {
                 <div className="relative ml-2">
                   <button
                     onClick={() => setMenuOpen(!menuOpen)}
-                    className="flex items-center gap-2 pl-2.5 pr-2 py-1.5 rounded-xl border border-[#e2e6ed] hover:border-[#c8d0db] bg-white hover:bg-[#f8f9fb] transition-all text-[13px]"
+                    className="flex items-center gap-2 pl-2.5 pr-2 py-1.5 rounded-xl border border-[#e8e2d0] hover:border-[#D4AF37]/30 bg-white hover:bg-[#FAF7F0] transition-all text-[13px]"
                   >
-                    <div className="w-6 h-6 rounded-full bg-[#0d1420] flex items-center justify-center text-white text-[10px] font-bold flex-shrink-0">
+                    <div className="w-6 h-6 rounded-full bg-[#0F172A] flex items-center justify-center text-[#D4AF37] text-[10px] font-bold flex-shrink-0">
                       {userProfile.name.charAt(0).toUpperCase()}
                     </div>
-                    <span className="text-[#2a3444] font-medium max-w-[90px] truncate">
+                    <span className="text-[#0F172A] font-medium max-w-[90px] truncate">
                       {userProfile.name.split(" ")[0]}
                     </span>
                     <svg
                       width="12" height="12" viewBox="0 0 12 12" fill="none"
-                      className={clsx("text-[#8e9aaa] transition-transform flex-shrink-0", menuOpen && "rotate-180")}
+                      className={clsx("text-[#94a3b8] transition-transform flex-shrink-0", menuOpen && "rotate-180")}
                     >
                       <path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"/>
                     </svg>
                   </button>
 
                   {menuOpen && (
-                    <div className="absolute right-0 mt-1.5 w-52 bg-white rounded-xl border border-[#e2e6ed] shadow-[0_8px_32px_-8px_rgba(13,20,32,0.15)] py-1 z-50">
-                      <div className="px-3 py-2.5 border-b border-[#f0f2f5]">
-                        <p className="text-xs font-semibold text-[#0d1420] truncate">{userProfile.name}</p>
-                        <p className="text-[11px] text-[#8e9aaa] truncate mt-0.5">{userProfile.email}</p>
+                    <div className="absolute right-0 mt-1.5 w-52 bg-white rounded-xl border border-[#e8e2d0] shadow-[0_8px_32px_-8px_rgba(15,23,42,0.12)] py-1 z-50">
+                      <div className="px-3 py-2.5 border-b border-[#FAF7F0]">
+                        <p className="text-xs font-semibold text-[#0F172A] truncate">{userProfile.name}</p>
+                        <p className="text-[11px] text-[#94a3b8] truncate mt-0.5">{userProfile.email}</p>
                       </div>
                       <button
                         onClick={handleLogout}
@@ -124,13 +108,13 @@ export default function Navbar() {
               <div className="flex items-center gap-2">
                 <Link
                   href="/auth/login"
-                  className="px-4 py-1.5 text-[13px] font-medium text-[#3d4a5c] hover:text-[#0d1420] hover:bg-[#f8f9fb] rounded-lg transition-all"
+                  className="px-4 py-1.5 text-[13px] font-medium text-[#0F172A] hover:text-[#0F172A] hover:bg-[#FAF7F0] rounded-lg transition-all"
                 >
                   Sign in
                 </Link>
                 <Link
                   href="/auth/register"
-                  className="px-4 py-1.5 text-[13px] font-semibold text-white bg-[#0d1420] hover:bg-[#1a2232] rounded-lg transition-all shadow-sm"
+                  className="px-4 py-1.5 text-[13px] font-semibold text-white bg-[#0F172A] hover:bg-[#1a2d6e] rounded-lg transition-all shadow-sm border border-[#D4AF37]/20"
                 >
                   Get started
                 </Link>
@@ -141,13 +125,13 @@ export default function Navbar() {
           {/* ── Mobile ── */}
           <div className="md:hidden">
             {userProfile ? (
-              <button onClick={handleLogout} className="p-2 rounded-lg text-[#5f6b7c] hover:bg-[#f0f2f5] transition-colors">
+              <button onClick={handleLogout} className="p-2 rounded-lg text-[#64748b] hover:bg-[#FAF7F0] transition-colors">
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                   <path d="M6 2H3A1.5 1.5 0 001.5 3.5v9A1.5 1.5 0 003 14H6M10.5 11.5L14 8l-3.5-3.5M14 8H6" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
               </button>
             ) : (
-              <Link href="/auth/register" className="px-3 py-1.5 text-[13px] font-semibold text-white bg-[#0d1420] rounded-lg">
+              <Link href="/auth/register" className="px-3 py-1.5 text-[13px] font-semibold text-white bg-[#0F172A] rounded-lg border border-[#D4AF37]/20">
                 Get started
               </Link>
             )}

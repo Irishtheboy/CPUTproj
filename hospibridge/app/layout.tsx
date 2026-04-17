@@ -17,8 +17,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <body className="min-h-screen bg-[#f8f9fc]">
+    <html lang="en" data-scroll-behavior="smooth">
+      <body className="min-h-screen bg-[#FAF7F0]">
         <AuthProvider>
           <Navbar />
           <main>{children}</main>

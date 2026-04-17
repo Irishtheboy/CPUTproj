@@ -5,7 +5,6 @@ import { useAuth } from "@/context/AuthContext";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import toast from "react-hot-toast";
-import { Mail, Lock, ArrowRight, Sparkles } from "lucide-react";
 
 export default function LoginPage() {
   const { login, loginWithGoogle } = useAuth();
@@ -45,75 +44,86 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-[calc(100vh-60px)] flex">
-      {/* Left panel — decorative */}
-      <div className="hidden lg:flex lg:w-[45%] bg-gradient-to-br from-indigo-950 via-indigo-900 to-violet-900 relative overflow-hidden flex-col justify-between p-12">
-        <div className="absolute top-0 left-0 w-[400px] h-[400px] bg-indigo-600/20 rounded-full blur-[100px]" />
-        <div className="absolute bottom-0 right-0 w-[300px] h-[300px] bg-violet-600/20 rounded-full blur-[80px]" />
-        <div
-          className="absolute inset-0 opacity-[0.04]"
-          style={{
-            backgroundImage: `linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)`,
-            backgroundSize: "40px 40px",
-          }}
-        />
+      {/* Left panel — hospitality themed */}
+      <div className="hidden lg:flex lg:w-[45%] bg-[#0F172A] relative overflow-hidden flex-col justify-between p-12">
+        {/* Gold glow effects */}
+        <div className="absolute top-0 left-0 w-[400px] h-[400px] bg-[#D4AF37]/8 rounded-full blur-[120px]" />
+        <div className="absolute bottom-0 right-0 w-[300px] h-[300px] bg-[#14B8A6]/6 rounded-full blur-[100px]" />
+        <div className="absolute inset-0 dot-grid opacity-[0.06]" />
+
         <div className="relative z-10">
           <Link href="/" className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-white/15 backdrop-blur-sm border border-white/20 flex items-center justify-center">
-              <span className="text-white font-black text-sm">HB</span>
+            <div className="w-9 h-9 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/25 flex items-center justify-center">
+              <span className="text-[#D4AF37] font-black text-sm">HB</span>
             </div>
-            <span className="text-white font-bold text-lg tracking-tight">HospiBridge</span>
+            <span className="text-white font-bold text-lg tracking-tight serif">HospiBridge</span>
           </Link>
         </div>
+
         <div className="relative z-10">
-          <div className="inline-flex items-center gap-2 bg-white/10 border border-white/15 rounded-full px-3 py-1.5 text-xs text-indigo-200 mb-6">
-            <Sparkles size={11} className="text-indigo-400" />
+          <div className="inline-flex items-center gap-2 bg-[#D4AF37]/10 border border-[#D4AF37]/20 rounded-full px-3 py-1.5 text-xs text-[#D4AF37] mb-6">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37] animate-pulse" />
             AI-Powered Skill Verification
           </div>
-          <h2 className="text-3xl font-black text-white leading-tight tracking-tight">
-            Build a career,<br />not just a CV.
+          <h2 className="text-3xl font-black text-white leading-tight tracking-tight serif">
+            Your hospitality<br />career starts here.
           </h2>
           <p className="mt-3 text-white/50 text-sm leading-relaxed max-w-xs">
-            Complete real-world hospitality tasks, get AI-evaluated, and land the job you deserve.
+            Complete real-world scenarios, get AI-evaluated, and land the hospitality role you deserve.
           </p>
           <div className="mt-8 space-y-3">
             {[
               "AI evaluates every submission",
-              "Auto-builds your digital CV",
-              "Matched to top employers",
+              "Auto-builds your professional portfolio",
+              "Matched to top hospitality employers",
             ].map((item) => (
               <div key={item} className="flex items-center gap-2.5 text-sm text-white/60">
-                <div className="w-4 h-4 rounded-full bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center flex-shrink-0">
-                  <div className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                <div className="w-4 h-4 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/25 flex items-center justify-center flex-shrink-0">
+                  <svg width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M1 4l2 2 4-4" stroke="#D4AF37" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"/></svg>
                 </div>
                 {item}
               </div>
             ))}
           </div>
+
+          {/* Scenario preview */}
+          <div className="mt-10 bg-white/5 border border-[#D4AF37]/15 rounded-2xl p-4">
+            <p className="label-xs text-[#D4AF37]/60 mb-3">Sample Scenario</p>
+            <div className="flex items-center gap-2.5 mb-2">
+              <div className="w-8 h-8 rounded-lg bg-red-500/20 border border-red-500/30 flex items-center justify-center text-base">😡</div>
+              <div>
+                <p className="text-white text-[11px] font-semibold">Mr. Harrison — Frustrated Guest</p>
+                <span className="text-[10px] text-red-400">Room not ready · Business traveler</span>
+              </div>
+            </div>
+            <p className="text-white/40 text-[11px] italic">&ldquo;How do you de-escalate and turn this into a 5-star experience?&rdquo;</p>
+          </div>
         </div>
-        <div className="relative z-10 text-xs text-white/25">
-          © 2025 HospiBridge
+
+        <div className="relative z-10 text-xs text-white/20">
+          © 2025 HospiBridge · The Premier Hospitality Training Platform
         </div>
       </div>
 
       {/* Right panel — form */}
-      <div className="flex-1 flex items-center justify-center px-4 py-12 bg-[#f5f6fa]">
+      <div className="flex-1 flex items-center justify-center px-4 py-12 bg-[#FAF7F0]">
         <div className="w-full max-w-[400px]">
           <div className="mb-8">
-            <h1 className="text-2xl font-black text-gray-900 tracking-tight">Welcome back</h1>
-            <p className="mt-1.5 text-sm text-gray-500">
+            <h1 className="text-2xl font-black text-[#0F172A] tracking-tight serif">Welcome back</h1>
+            <p className="mt-1.5 text-sm text-[#64748b]">
               Sign in to your HospiBridge account
             </p>
           </div>
 
-          <div className="bg-white rounded-2xl border border-gray-100 shadow-sm shadow-gray-100 p-7">
+          <div className="bg-white rounded-2xl border border-[#e8e2d0] shadow-sm p-7">
             {/* Google */}
             <button
               onClick={handleGoogle}
               disabled={googleLoading}
-              className="w-full flex items-center justify-center gap-3 px-4 py-2.5 border border-gray-200 rounded-xl text-sm font-semibold text-gray-700 hover:bg-gray-50 hover:border-gray-300 transition-all disabled:opacity-50 mb-5"
+              className="w-full flex items-center justify-center gap-3 px-4 py-2.5 border border-[#e8e2d0] rounded-xl text-sm font-semibold text-[#0F172A] hover:bg-[#FAF7F0] hover:border-[#D4AF37]/30 transition-all disabled:opacity-50 mb-5"
             >
               {googleLoading ? (
-                <svg className="animate-spin h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24">
+                <svg className="animate-spin h-4 w-4 text-[#64748b]" fill="none" viewBox="0 0 24 24">
                   <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                   <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z" />
                 </svg>
@@ -130,52 +140,46 @@ export default function LoginPage() {
 
             <div className="relative mb-5">
               <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-gray-100" />
+                <div className="w-full border-t border-[#e8e2d0]" />
               </div>
               <div className="relative flex justify-center">
-                <span className="bg-white px-3 text-xs text-gray-400">or sign in with email</span>
+                <span className="bg-white px-3 text-xs text-[#94a3b8]">or sign in with email</span>
               </div>
             </div>
 
             <form onSubmit={handleLogin} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-gray-700 mb-1.5 tracking-tight">
+                <label className="block text-xs font-semibold text-[#0F172A] mb-1.5 tracking-tight">
                   Email address
                 </label>
-                <div className="relative">
-                  <Mail size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
-                  <input
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="you@example.com"
-                    className="w-full pl-9 pr-4 py-2.5 border border-gray-200 rounded-xl text-sm bg-gray-50 focus:bg-white focus:border-indigo-400 transition-all placeholder:text-gray-400"
-                  />
-                </div>
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@example.com"
+                  className="w-full px-4 py-2.5 border border-[#e8e2d0] rounded-xl text-sm bg-[#FAF7F0] focus:bg-white focus:border-[#D4AF37] transition-all placeholder:text-[#94a3b8]"
+                />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-gray-700 mb-1.5 tracking-tight">
+                <label className="block text-xs font-semibold text-[#0F172A] mb-1.5 tracking-tight">
                   Password
                 </label>
-                <div className="relative">
-                  <Lock size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
-                  <input
-                    type="password"
-                    required
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder="••••••••"
-                    className="w-full pl-9 pr-4 py-2.5 border border-gray-200 rounded-xl text-sm bg-gray-50 focus:bg-white focus:border-indigo-400 transition-all placeholder:text-gray-400"
-                  />
-                </div>
+                <input
+                  type="password"
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="••••••••"
+                  className="w-full px-4 py-2.5 border border-[#e8e2d0] rounded-xl text-sm bg-[#FAF7F0] focus:bg-white focus:border-[#D4AF37] transition-all placeholder:text-[#94a3b8]"
+                />
               </div>
 
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full flex items-center justify-center gap-2 py-2.5 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-bold rounded-xl transition-all shadow-sm shadow-indigo-200 text-sm disabled:opacity-50 mt-1"
+                className="w-full flex items-center justify-center gap-2 py-2.5 bg-[#0F172A] hover:bg-[#1a2d6e] text-white font-bold rounded-xl transition-all text-sm disabled:opacity-50 mt-1 border border-[#D4AF37]/20"
               >
                 {loading ? (
                   <svg className="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24">
@@ -183,15 +187,15 @@ export default function LoginPage() {
                     <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z" />
                   </svg>
                 ) : (
-                  <>Sign in <ArrowRight size={14} /></>
+                  <>Sign in <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7h9M8 3.5L11.5 7 8 10.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg></>
                 )}
               </button>
             </form>
           </div>
 
-          <p className="mt-5 text-center text-sm text-gray-500">
+          <p className="mt-5 text-center text-sm text-[#64748b]">
             Don&apos;t have an account?{" "}
-            <Link href="/auth/register" className="text-indigo-600 font-semibold hover:text-indigo-700 transition-colors">
+            <Link href="/auth/register" className="text-[#D4AF37] font-semibold hover:text-[#b8941e] transition-colors">
               Sign up free
             </Link>
           </p>

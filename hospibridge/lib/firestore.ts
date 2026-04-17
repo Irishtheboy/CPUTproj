@@ -8,7 +8,6 @@ import {
   updateDoc,
   query,
   where,
-  orderBy,
   serverTimestamp,
   Timestamp,
 } from "firebase/firestore";
@@ -69,14 +68,16 @@ export async function seedTasks() {
 }
 
 export async function getTasks(): Promise<Task[]> {
-  const snap = await getDocs(
-    query(collection(db, "tasks"), orderBy("createdAt", "desc"))
-  );
-  return snap.docs.map((d) => ({
+  const snap = await getDocs(collection(db, "tasks"));
+  const results = snap.docs.map((d) => ({
     id: d.id,
     ...d.data(),
     createdAt: (d.data().createdAt as Timestamp)?.toDate() ?? new Date(),
   })) as Task[];
+
+  return results.sort(
+    (a, b) => b.createdAt.getTime() - a.createdAt.getTime()
+  );
 }
 
 export async function getTask(id: string): Promise<Task | null> {
@@ -120,15 +121,21 @@ export async function updateSubmission(
 }
 
 export async function getUserSubmissions(userId: string): Promise<Submission[]> {
+  // No orderBy here — avoids requiring a composite index.
+  // We sort client-side after fetching.
   const q = query(
     collection(db, "submissions"),
-    where("userId", "==", userId),
-    orderBy("submittedAt", "desc")
+    where("userId", "==", userId)
   );
   const snap = await getDocs(q);
-  return snap.docs.map((d) => ({
+  const results = snap.docs.map((d) => ({
     id: d.id,
     ...d.data(),
     submittedAt: (d.data().submittedAt as Timestamp)?.toDate() ?? new Date(),
   })) as Submission[];
+
+  // Sort newest first client-side
+  return results.sort(
+    (a, b) => b.submittedAt.getTime() - a.submittedAt.getTime()
+  );
 }
